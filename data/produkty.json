@@ -1,5 +1,5 @@
 {
-  "aktualizovano": "2026-12-08T13:21:45Z",
+  "aktualizovano": "2026-12-08T13:25:05Z",
   "produkty": [
     {
       "id": "997e6f5adf",
@@ -16,7 +16,11 @@
         "cena": 2960,
         "dostupnost": "skladem"
       },
-      "chyba": null
+      "chyba": {
+        "t": "2026-12-08T13:25:02Z",
+        "zprava": "Na stránce jsem nenašel cenu ve strukturovaných datech (JSON-LD, microdata ani meta).",
+        "pocet": 1
+      }
     },
     {
       "id": "e6b8a3ab9f",
@@ -29,7 +33,7 @@
       "aktivni": true,
       "pridano": "2026-12-08T13:21:38Z",
       "posledni": {
-        "t": "2026-12-08T13:21:45Z",
+        "t": "2026-12-08T13:25:03Z",
         "cena": 529,
         "dostupnost": "skladem"
       },
@@ -46,7 +50,7 @@
       "aktivni": true,
       "pridano": "2026-12-08T13:21:39Z",
       "posledni": {
-        "t": "2026-12-08T13:21:45Z",
+        "t": "2026-12-08T13:25:05Z",
         "cena": 439,
         "dostupnost": "skladem"
       },
