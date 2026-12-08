@@ -34,6 +34,23 @@
         "dostupnost": "skladem"
       },
       "chyba": null
+    },
+    {
+      "id": "4ee86e8ee1",
+      "url": "https://www.knihydobrovsky.cz/kniha/vanoce-v-srdci-londyna-803558874",
+      "nazev": "Vánoce v srdci Londýna",
+      "obrazek": "https://www.knihydobrovsky.cz/thumbs/book-detail/mod_eshop/produkty/803558874/1-vanoce-v-srdci-londyna.jpg",
+      "mena": "CZK",
+      "hranice": 300,
+      "upozorneno": false,
+      "aktivni": true,
+      "pridano": "2026-12-08T13:27:36Z",
+      "posledni": {
+        "t": "2026-12-08T13:27:36Z",
+        "cena": 402,
+        "dostupnost": "skladem"
+      },
+      "chyba": null
     }
   ]
 }
