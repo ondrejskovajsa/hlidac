@@ -34,27 +34,6 @@
         "dostupnost": "skladem"
       },
       "chyba": null
-    },
-    {
-      "id": "bbfee450dd",
-      "url": "https://www.datart.cz/gamepad-asus-rog-raikiri-ii-xbox-90gc0230-bgp000-cerny",
-      "nazev": "Gamepad Asus ROG Raikiri II Xbox (90GC0230-BGP000) černý",
-      "obrazek": "https://image.datart.cz/foto/800/7/1/0/product_8135017.jpg",
-      "mena": "CZK",
-      "hranice": 3990,
-      "upozorneno": false,
-      "aktivni": true,
-      "pridano": "2026-12-08T13:25:43Z",
-      "posledni": {
-        "t": "2026-12-08T13:25:43Z",
-        "cena": 4790,
-        "dostupnost": "skladem"
-      },
-      "chyba": {
-        "t": "2026-12-08T13:26:34Z",
-        "zprava": "Stránku se nepodařilo stáhnout.",
-        "pocet": 1
-      }
     }
   ]
 }
