@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hlídač cen – vývoj cen v e-shopech a upozornění na slevu</title>
+  <meta name="description" content="Hlídá ceny vybraných produktů v e-shopech, kreslí graf vývoje ceny a pošle upozornění, když cena spadne pod nastavenou hranici. Běží zdarma na GitHub Actions.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="canonical" href="https://hlidac.ondrejskovajsa.cz/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hlidac.ondrejskovajsa.cz/">
+  <meta property="og:title" content="Hlídač cen">
+  <meta property="og:description" content="Graf vývoje ceny a upozornění, když cena spadne pod hranici.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="https://ondrejskovajsa.cz/">← ondrejskovajsa.cz</a>
+    <div class="top-row">
+      <h1>Hlídač cen</h1>
+      <button type="button" class="btn" id="addOpen">+ Sledovat produkt</button>
+    </div>
+    <p class="lead">Každých 6 hodin zkontroluje ceny sledovaných produktů, kreslí jejich vývoj a pošle upozornění, když cena spadne pod nastavenou hranici.</p>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <main class="wrap">
+    <section class="add panel" id="add" hidden>
+      <form id="addForm" novalidate>
+        <div class="add-grid">
+          <label>Odkaz na produkt<input type="url" name="odkaz" placeholder="https://www.obchod.cz/produkt" required></label>
+          <label>Hlídaná cena (Kč)<input name="hranice" inputmode="decimal" placeholder="nepovinné"></label>
+          <button type="submit" class="btn">Pokračovat na GitHub</button>
+        </div>
+        <p class="hint">Otevře se předvyplněný formulář na GitHubu. Po jeho odeslání automat do minuty zkontroluje stránku a produkt přidá, nebo napíše, proč to nejde. Přidávat může jen majitel hlídače. Bez hranice upozorní na každé zlevnění o&nbsp;5&nbsp;% a&nbsp;víc.</p>
+        <p class="msg" id="addMsg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <input type="search" id="search" placeholder="Hledat produkt nebo obchod" aria-label="Hledat">
+      <select id="sort" aria-label="Řazení">
+        <option value="new">Naposledy přidané</option>
+        <option value="drop">Největší zlevnění</option>
+        <option value="near">Nejblíž hranici</option>
+        <option value="price">Od nejlevnějšího</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <p class="empty" id="empty" hidden></p>
+
+    <section class="how">
+      <h2>Jak to funguje</h2>
+      <div class="how-grid">
+        <div><strong>Kontrola</strong><p>Automat na GitHub Actions projde každých 6 hodin všechny produkty. Cenu čte ze strukturovaných dat, která obchody publikují pro vyhledávače.</p></div>
+        <div><strong>Upozornění</strong><p>Když cena spadne pod hranici, vznikne na GitHubu issue, takže přijde e-mail. Volitelně i push notifikace do mobilu přes ntfy.</p></div>
+        <div><strong>Slušnost</strong><p>Hlídač se představuje vlastním jménem, respektuje robots.txt a na každý produkt se ptá jen čtyřikrát denně. Obchody, které roboty blokují, nehlídá.</p></div>
+      </div>
+      <p class="shops"><span class="ok">Funguje třeba:</span> Datart, Mironet, Kosmas, Knihy Dobrovský a většina menších obchodů.
+        <span class="no">Nejde:</span> Alza, Allegro (CZC), Smarty, Decathlon, Notino, Sportisimo. Ty automatické dotazy blokují.</p>
+    </section>
+  </main>
+
+  <dialog class="detail" id="detail" aria-labelledby="dTitle">
+    <div class="d-head">
+      <div class="d-img" id="dImg"></div>
+      <div class="d-titles">
+        <p class="d-shop" id="dShop"></p>
+        <h2 id="dTitle"></h2>
+      </div>
+      <button type="button" class="d-close" id="dClose" aria-label="Zavřít">×</button>
+    </div>
+    <div class="d-stats" id="dStats"></div>
+    <div class="d-range seg" role="group" aria-label="Období">
+      <button type="button" data-range="30">Měsíc</button>
+      <button type="button" data-range="90">3 měsíce</button>
+      <button type="button" data-range="365" class="on">Rok</button>
+      <button type="button" data-range="0">Vše</button>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="d-actions">
+      <a class="btn" id="dShopLink" target="_blank" rel="noopener">Otevřít v obchodě ↗</a>
+      <a class="btn ghost" id="dEdit" target="_blank" rel="noopener">Změnit hranici</a>
+      <a class="btn ghost danger" id="dStop" target="_blank" rel="noopener">Přestat sledovat</a>
+    </div>
+  </dialog>
+
+  <footer class="foot">
+    Vytvořil <a href="https://ondrejskovajsa.cz/">Ondřej Skovajsa</a> · <a href="https://github.com/ondrejskovajsa/hlidac">zdrojový kód</a> · ceny jsou orientační, platí cena v obchodě
+  </footer>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>

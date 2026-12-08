@@ -1,0 +1,38 @@
+name: Kontrola cen
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # každých 6 hodin
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: data
+  cancel-in-progress: false
+
+jobs:
+  kontrola:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Zkontrolovat ceny
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: node skripty/kontrola.mjs
+      - name: Uložit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Ceny $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git pull --rebase --quiet
+          git push --quiet

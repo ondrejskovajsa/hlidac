@@ -1,0 +1,18 @@
+name: Sledovat produkt
+description: Přidá produkt do hlídače cen (nebo změní hlídanou cenu u už sledovaného).
+title: "Sledovat produkt"
+labels: ["sledovat"]
+body:
+  - type: input
+    id: odkaz
+    attributes:
+      label: Odkaz na produkt
+      placeholder: https://www.obchod.cz/produkt
+    validations:
+      required: true
+  - type: input
+    id: hranice
+    attributes:
+      label: Hlídaná cena
+      description: Upozorním, až cena klesne na tuto částku nebo níž. Prázdné = upozornit na každé zlevnění o 5 % a víc.
+      placeholder: "1299"

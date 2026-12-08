@@ -1,0 +1,12 @@
+name: Přestat sledovat
+description: Odebere produkt z hlídače i s historií cen.
+title: "Přestat sledovat"
+labels: ["prestat"]
+body:
+  - type: input
+    id: produkt
+    attributes:
+      label: Produkt
+      description: ID z webu hlídače nebo odkaz na produkt.
+    validations:
+      required: true
