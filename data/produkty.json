@@ -2,27 +2,6 @@
   "aktualizovano": "2026-12-08T13:25:05Z",
   "produkty": [
     {
-      "id": "997e6f5adf",
-      "url": "https://www.mironet.cz/ps5-dualsense-wireless-controller-pc-ready-midnight-black-fc-27+dp1125775/",
-      "nazev": "PS5 DualSense Wireless Controller (PC Ready) Midnight Black + FC 27",
-      "obrazek": "https://www.mironet.cz/Foto/s4/90725065.webp",
-      "mena": "CZK",
-      "hranice": 1500,
-      "upozorneno": false,
-      "aktivni": true,
-      "pridano": "2026-12-08T13:21:37Z",
-      "posledni": {
-        "t": "2026-12-08T13:21:44Z",
-        "cena": 2960,
-        "dostupnost": "skladem"
-      },
-      "chyba": {
-        "t": "2026-12-08T13:25:02Z",
-        "zprava": "Na stránce jsem nenašel cenu ve strukturovaných datech (JSON-LD, microdata ani meta).",
-        "pocet": 1
-      }
-    },
-    {
       "id": "e6b8a3ab9f",
       "url": "https://www.kosmas.cz/knihy/572140/hobit/",
       "nazev": "Hobit",
@@ -52,6 +31,23 @@
       "posledni": {
         "t": "2026-12-08T13:25:05Z",
         "cena": 439,
+        "dostupnost": "skladem"
+      },
+      "chyba": null
+    },
+    {
+      "id": "bbfee450dd",
+      "url": "https://www.datart.cz/gamepad-asus-rog-raikiri-ii-xbox-90gc0230-bgp000-cerny",
+      "nazev": "Gamepad Asus ROG Raikiri II Xbox (90GC0230-BGP000) černý",
+      "obrazek": "https://image.datart.cz/foto/800/7/1/0/product_8135017.jpg",
+      "mena": "CZK",
+      "hranice": 3990,
+      "upozorneno": false,
+      "aktivni": true,
+      "pridano": "2026-12-08T13:25:43Z",
+      "posledni": {
+        "t": "2026-12-08T13:25:43Z",
+        "cena": 4790,
         "dostupnost": "skladem"
       },
       "chyba": null
