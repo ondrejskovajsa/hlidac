@@ -1,5 +1,5 @@
 {
-  "aktualizovano": "2026-12-29T07:42:18Z",
+  "aktualizovano": "2026-12-29T13:26:00Z",
   "produkty": [
     {
       "id": "e6b8a3ab9f",
@@ -12,7 +12,7 @@
       "aktivni": true,
       "pridano": "2026-12-08T13:21:38Z",
       "posledni": {
-        "t": "2026-12-29T07:42:12Z",
+        "t": "2026-12-29T13:25:55Z",
         "cena": 529,
         "dostupnost": "skladem"
       },
@@ -29,7 +29,7 @@
       "aktivni": true,
       "pridano": "2026-12-08T13:21:39Z",
       "posledni": {
-        "t": "2026-12-29T07:42:14Z",
+        "t": "2026-12-29T13:25:57Z",
         "cena": 491,
         "dostupnost": "skladem"
       },
@@ -46,7 +46,7 @@
       "aktivni": true,
       "pridano": "2026-12-08T13:27:36Z",
       "posledni": {
-        "t": "2026-12-29T07:42:18Z",
+        "t": "2026-12-29T13:26:00Z",
         "cena": 402,
         "dostupnost": "skladem"
       },
